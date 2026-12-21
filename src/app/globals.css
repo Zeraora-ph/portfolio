@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #F4F2EC;
+  --bg-surface: #EBE8DF;
+  --ink-primary: #141615;
+  --ink-secondary: #535854;
+  --accent: #2D6A5A;
+  --accent-hover: #235447;
+  --line-subtle: rgba(20, 22, 21, 0.12);
+}
+
+.dark {
+  --bg-page: #111214;
+  --bg-surface: #181A1D;
+  --ink-primary: #F1EFE9;
+  --ink-secondary: #A2A6A3;
+  --accent: #5DA892;
+  --accent-hover: #74BFA8;
+  --line-subtle: rgba(241, 239, 233, 0.12);
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: rgba(45, 106, 90, 0.2);
+  color: var(--ink-primary);
+}
+
+.dark ::selection {
+  background-color: rgba(93, 168, 146, 0.28);
+  color: #ffffff;
+}
