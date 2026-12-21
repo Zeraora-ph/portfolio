@@ -89,7 +89,7 @@ export function PortfolioContent() {
                 key={project.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="py-14 sm:py-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
