@@ -5,26 +5,16 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Mail, MessageCircle } from 'lucide-react';
 import { FOCUS_AREAS, PROFILE, PROJECTS } from '@/data/profile';
 import { useTheme } from '@/components/ThemeContext';
-import { ActionButton, IndexTab } from '@/components/ui/Buttons';
-import { ALFRED_LAYERS, ProjectMedia } from '@/components/ProjectVisual';
-
-type FilterKey = 'Todos' | 'Web & IA' | 'Web & 3D' | 'SaaS & IA' | 'Bots & Automação';
-const FILTERS: FilterKey[] = ['Todos', 'Web & IA', 'Web & 3D', 'SaaS & IA', 'Bots & Automação'];
+import { ActionButton } from '@/components/ui/Buttons';
+import { ProjectMedia } from '@/components/ProjectVisual';
+import { PinnedProjectShowcase } from '@/components/PinnedProjectShowcase';
 
 export function PortfolioContent() {
   const { theme } = useTheme();
   const surface = theme === 'dark' ? 'dark' : 'light';
-  const [filter, setFilter] = useState<FilterKey>('Todos');
   const [heroActiveId, setHeroActiveId] = useState(PROJECTS[0].id);
 
   const heroProject = PROJECTS.find((p) => p.id === heroActiveId) ?? PROJECTS[0];
-  const visibleProjects =
-    filter === 'Todos' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-
-  const getCount = (item: FilterKey) =>
-    item === 'Todos' ? PROJECTS.length : PROJECTS.filter((p) => p.category === item).length;
-
-  const isFiltered = filter !== 'Todos';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -78,9 +68,9 @@ export function PortfolioContent() {
             {/* Coluna direita — palco de preview interativo ao vivo */}
             <div className="lg:col-span-5 space-y-5">
               <a
-                href={`#projeto-${heroProject.id}`}
+                href="#projetos"
                 className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
-                aria-label={`Ver detalhes de ${heroProject.title}`}
+                aria-label={`Ir para a sequência de projetos — ${heroProject.title}`}
               >
                 <div className="relative overflow-hidden bg-[#EAECF0] dark:bg-[#15171A] aspect-[16/10]">
                   <AnimatePresence mode="wait">
@@ -146,262 +136,8 @@ export function PortfolioContent() {
           </div>
         </section>
 
-        {/* Galeria Assimétrica / Bento */}
-        <section
-          id="projetos"
-          className="mx-auto max-w-[1360px] px-6 sm:px-10 py-20 sm:py-28 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 border-b border-[#0D0E10]/14 dark:border-[#F2F3F5]/14">
-            <div className="pb-6 space-y-1.5">
-              <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#C8400C] dark:text-[#FF6B35]">
-                Índice de projetos
-              </p>
-              <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.032em] text-[#0D0E10] dark:text-[#F2F3F5]">
-                Trabalhos em produção
-              </h2>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filtrar projetos por categoria"
-              className="flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {FILTERS.map((item) => (
-                <IndexTab
-                  key={item}
-                  selected={filter === item}
-                  count={getCount(item)}
-                  indicatorId="swiss-filter-underline"
-                  onClick={() => setFilter(item)}
-                >
-                  {item}
-                </IndexTab>
-              ))}
-            </div>
-          </div>
-
-          {/* Layout assimétrico quando em Todos; limpo em coluna única/par quando filtrado */}
-          <div className="mt-14 grid lg:grid-cols-12 gap-x-10 gap-y-20">
-            {visibleProjects.map((project) => {
-              // Protagonista (01 PokéCofre) em largura total
-              if (!isFiltered && project.id === 'pokecofre') {
-                return (
-                  <motion.article
-                    key={project.id}
-                    id={`projeto-${project.id}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.08 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="lg:col-span-12 pb-16 border-b border-[#0D0E10]/14 dark:border-[#F2F3F5]/14 scroll-mt-20"
-                  >
-                    <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                      <div className="lg:col-span-8">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
-                          aria-label={`Abrir ${project.title}`}
-                        >
-                          <ProjectMedia project={project} aspectClass="aspect-[16/9]" />
-                        </a>
-                      </div>
-
-                      <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-6">
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
-                            <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
-                              {project.index} · Destaque
-                            </span>
-                            <span>
-                              {project.category} · {project.status}
-                            </span>
-                          </div>
-
-                          <h3 className="text-[32px] sm:text-[40px] font-semibold tracking-[-0.035em] leading-[1.04] text-[#0D0E10] dark:text-[#F2F3F5]">
-                            {project.title}
-                          </h3>
-
-                          <p className="text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
-                            {project.summary}
-                          </p>
-
-                          <ul className="space-y-2 pt-2 border-t border-[#0D0E10]/12 dark:border-[#F2F3F5]/12 text-[13px] text-[#0D0E10] dark:text-[#F2F3F5]">
-                            {project.highlights.map((h) => (
-                              <li key={h} className="leading-[1.5]">
-                                {h}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="space-y-5 pt-2">
-                          <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
-                            {project.stack.join(' / ')}
-                          </p>
-                          <ActionButton
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tone="primary"
-                            surface={surface}
-                          >
-                            <span>Visitar PokéCofre</span>
-                            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-                          </ActionButton>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              }
-
-              // Caso técnico Alfred (04) em faixa horizontal arquitetônica
-              if (!isFiltered && project.id === 'alfred') {
-                return (
-                  <motion.article
-                    key={project.id}
-                    id={`projeto-${project.id}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.08 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="lg:col-span-12 pt-14 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14 scroll-mt-20 space-y-10"
-                  >
-                    <div className="grid lg:grid-cols-12 gap-8 items-end">
-                      <div className="lg:col-span-7 space-y-3">
-                        <p className="text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
-                          <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
-                            {project.index}
-                          </span>
-                          <span className="mx-2">/</span>
-                          <span>{project.category}</span>
-                          <span className="mx-2">/</span>
-                          <span>{project.status}</span>
-                        </p>
-                        <h3 className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.032em] leading-[1.06] text-[#0D0E10] dark:text-[#F2F3F5]">
-                          {project.title}
-                        </h3>
-                        <p className="max-w-[60ch] text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
-                          {project.summary}
-                        </p>
-                      </div>
-
-                      <div className="lg:col-span-5 flex lg:justify-end">
-                        <ActionButton
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          tone="primary"
-                          surface={surface}
-                        >
-                          <Github className="h-4 w-4" strokeWidth={1.75} />
-                          <span>Código no GitHub</span>
-                        </ActionButton>
-                      </div>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14">
-                      {ALFRED_LAYERS.map((layer) => (
-                        <div key={layer.stage} className="space-y-3">
-                          <p className="text-[12px] font-semibold text-[#C8400C] dark:text-[#FF6B35] tabular-nums">
-                            {layer.index} · {layer.stage}
-                          </p>
-                          <ul className="space-y-1.5 text-[14px] text-[#0D0E10] dark:text-[#F2F3F5]">
-                            {layer.items.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-
-                    <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
-                      {project.stack.join(' / ')}
-                    </p>
-                  </motion.article>
-                );
-              }
-
-              // Par de galeria (02 MFE & 03 Slothlux) ou item filtrado
-              return (
-                <motion.article
-                  key={project.id}
-                  id={`projeto-${project.id}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.08 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`${
-                    isFiltered ? 'lg:col-span-12 max-w-4xl' : 'lg:col-span-6'
-                  } flex flex-col scroll-mt-20 space-y-6`}
-                >
-                  <a
-                    href={project.liveUrl ?? project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
-                    aria-label={`Abrir ${project.title}`}
-                  >
-                    <ProjectMedia project={project} aspectClass="aspect-[16/10]" />
-                  </a>
-
-                  <div className="space-y-4 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
-                      <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
-                        {project.index}
-                      </span>
-                      <span>
-                        {project.category} · {project.status}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0D0E10] dark:text-[#F2F3F5]">
-                        {project.title}
-                      </h3>
-                      <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8] mt-auto pt-2">
-                      {project.stack.join(' / ')}
-                    </p>
-
-                    <div className="pt-2 flex flex-wrap items-center gap-6">
-                      {project.liveUrl && (
-                        <ActionButton
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          tone="secondary"
-                          surface={surface}
-                        >
-                          <span>Visitar projeto</span>
-                          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-                        </ActionButton>
-                      )}
-                      {project.repoUrl && (
-                        <ActionButton
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          tone="secondary"
-                          surface={surface}
-                        >
-                          <Github className="h-4 w-4" strokeWidth={1.75} />
-                          <span>Código no GitHub</span>
-                        </ActionButton>
-                      )}
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </section>
+        {/* Seção fixa ao rolar (Pinned Scrollytelling) */}
+        <PinnedProjectShowcase />
 
         {/* Ledger Horizontal de Atuação */}
         <section
