@@ -79,7 +79,7 @@ function PinnedProjectSlide({
         zIndex: isActive ? 20 : 1,
       }}
       aria-hidden={!isActive}
-      className="absolute inset-0 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#F4F5F6] dark:bg-[#0D0E10]"
+      className="absolute inset-0 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
     >
       {/* Palco visual com efeito de lâmina saindo do deck em perspectiva */}
       <div className="lg:col-span-7 [perspective:1200px]">
@@ -273,9 +273,9 @@ export function PinnedProjectShowcase() {
       className="relative border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
     >
       {/* Região fixa que permanece ancorada enquanto o usuário rola */}
-      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between mx-auto max-w-[1360px] px-6 sm:px-10 pt-20 sm:pt-24 pb-8 sm:pb-10 bg-[#F4F5F6] dark:bg-[#0D0E10]">
-        {/* Topo discreto com rótulo + capítulos clicáveis */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#0D0E10]/12 dark:border-[#F2F3F5]/12 shrink-0">
+      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between mx-auto max-w-[1360px] px-6 sm:px-10 pt-20 sm:pt-24 pb-8 sm:pb-10">
+        {/* Topo discreto em liquid glass fosco com capítulos clicáveis */}
+        <div className="liquid-glass px-4 py-3 rounded-[4px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
             <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#C8400C] dark:text-[#FF6B35]">
               Showcase ao rolar

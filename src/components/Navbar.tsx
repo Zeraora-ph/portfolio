@@ -52,9 +52,7 @@ export function Navbar() {
           'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease',
       }}
       className={`fixed top-0 left-0 right-0 z-50 ${
-        scrolled
-          ? 'bg-[#F4F5F6]/90 dark:bg-[#0D0E10]/90 backdrop-blur-md border-b border-[#0D0E10]/12 dark:border-[#F2F3F5]/12'
-          : 'bg-transparent border-b border-transparent'
+        scrolled ? 'liquid-glass' : 'bg-transparent'
       }`}
     >
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10 h-16 flex items-center justify-between">
