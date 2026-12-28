@@ -1,9 +1,9 @@
 export interface ProjectItem {
-  id: 'mfe' | 'slothlux' | 'alfred' | 'lajeasy';
+  id: 'pokecofre' | 'mfe' | 'slothlux' | 'alfred';
   index: string;
   title: string;
   subtitle: string;
-  category: 'Web & 3D' | 'SaaS & IA' | 'Bots & Automação' | 'Produto Digital';
+  category: 'Web & IA' | 'Web & 3D' | 'SaaS & IA' | 'Bots & Automação';
   year: string;
   status: string;
   summary: string;
@@ -11,7 +11,7 @@ export interface ProjectItem {
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
-  visualType: 'mfe' | 'slothlux' | 'alfred' | 'lajeasy';
+  visualType: 'pokecofre' | 'mfe' | 'slothlux' | 'alfred';
 }
 
 export const PROFILE = {
@@ -20,7 +20,7 @@ export const PROFILE = {
   role: 'Desenvolvedor Full Stack',
   location: 'Duque de Caxias · RJ',
   headline: 'Produtos web, automação com IA e experiências interativas em 3D.',
-  bio: 'Construo aplicações pensadas para resolver problemas reais — de simuladores 3D para fábricas a sistemas financeiros com voz e assistentes inteligentes com memória de longo prazo.',
+  bio: 'Construo aplicações pensadas para resolver problemas reais — de inteligência de preços para colecionadores de Pokémon TCG a simuladores 3D para fábricas, gestão financeira por voz e bots modulares.',
   githubUrl: 'https://github.com/Zeraora-ph',
   whatsappNumber: '5521981371204',
   whatsappDisplay: '(21) 98137-1204',
@@ -32,18 +32,37 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'mfe',
+    id: 'pokecofre',
     index: '01',
+    title: 'PokéCofre',
+    subtitle: 'Cotações, histórico e cofre de coleções de Pokémon TCG',
+    category: 'Web & IA',
+    year: '2026',
+    status: 'Em produção',
+    summary:
+      'Plataforma independente para colecionadores no Brasil comparar cotações internacionais ao vivo via TCGdex (TCGplayer e Cardmarket) convertidas pelo câmbio real, com links diretos para MYP Cards e Liga Pokémon, catálogo com mais de 5.630 cartas e gestão de coleção em tema claro e escuro.',
+    highlights: [
+      'Cotações multi-mercado com câmbio real (BRL, USD e EUR), alternância de edição (PT-BR, EN e JP) e idioma da interface (PT, EN e ES).',
+      'Tendências de 30 dias com maiores altas e baixas, curadoria baseada no cofre do usuário e comparação de fontes no detalhe da carta.',
+      'Visualização em grade ou tabela com brilho holográfico contido no hover, favoritos e histórico de preços no Cloud Run.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'TCGdex API', 'Tailwind CSS', 'Cloud Run'],
+    liveUrl: 'https://pokecofre.cloud.run/',
+    visualType: 'pokecofre',
+  },
+  {
+    id: 'mfe',
+    index: '02',
     title: 'MFE Pré-Moldados',
     subtitle: 'Landing page institucional com simulador paramétrico em 3D',
     category: 'Web & 3D',
     year: '2026',
     status: 'Em produção',
     summary:
-      'Fachada digital da fábrica de artefatos de concreto MFE em Duque de Caxias. Em vez de um catálogo de loja comum, o site combina identidade editorial, tema claro/escuro com ativos reais e um simulador 3D interativo para cálculo de peças com envio direto ao WhatsApp.',
+      'Fachada digital da fábrica de artefatos de concreto MFE em Xerém, Duque de Caxias. Combina direção editorial com tema claro e escuro, recortes PNG transparentes sem moldura, link oficial do Google Maps e um simulador 3D interativo para cálculo de peças com envio direto ao WhatsApp.',
     highlights: [
-      'Simulador 3D em Three.js / React Three Fiber com peças modeladas fielmente ao catálogo real.',
-      'Trava de interação Play/Pause para o 3D nunca sequestrar a rolagem da página.',
+      'Simulador 3D em Three.js / React Three Fiber com piso grama de encaixes reais e contagem simulada exibida no visor.',
+      'Trava de interação Play/Pause para o 3D nunca sequestrar a rolagem da página e elevação arquitetônica neutra nos produtos.',
       'Persistência de leads no Cloud Firestore e deploy contínuo no Google Cloud Run.',
     ],
     stack: ['Next.js', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Firestore', 'Cloud Run'],
@@ -52,18 +71,18 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'slothlux',
-    index: '02',
+    index: '03',
     title: 'Slothlux',
     subtitle: 'Gestão financeira para pequenas empresas com IA e voz',
     category: 'SaaS & IA',
     year: '2026',
     status: 'Ambiente piloto',
     summary:
-      'Plataforma pensada para devolver tempo a quem toca um negócio: lançamento de movimentações por voz, conferência de comprovantes, alertas de caixa e consultor financeiro integrado com visualização clara de entradas, saídas e vencimentos.',
+      'Plataforma pensada para devolver tempo a quem toca um negócio: registro por voz, conferência de comprovantes, alertas de caixa e consultor financeiro integrado com visualização clara de entradas, saídas e vencimentos.',
     highlights: [
       'Fluxo guiado em três etapas: registrar sem redigitar, conferir vencimentos e entender o resultado.',
       'Explorador semanal interativo e consultor financeiro com exemplos acionáveis.',
-      'Interface minimalista em tema claro/escuro hospedada na borda via Cloudflare Workers.',
+      'Interface minimalista em tema claro e escuro hospedada na borda via Cloudflare Workers.',
     ],
     stack: ['Cloudflare Workers', 'Interface Web', 'Modo Escuro', 'IA Aplicada'],
     liveUrl: 'https://finsight-piloto.pedro-snakeyce.workers.dev',
@@ -71,7 +90,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'alfred',
-    index: '03',
+    index: '04',
     title: 'Alfred Discord Bot',
     subtitle: 'Assistente modular com IA em cascata, memória RAG, voz e música',
     category: 'Bots & Automação',
@@ -87,24 +106,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Node.js', 'discord.js v14', 'SQLite3', 'Ollama', 'Lavalink v4', 'Express'],
     repoUrl: 'https://github.com/Zeraora-ph/alfred-discord-bot',
     visualType: 'alfred',
-  },
-  {
-    id: 'lajeasy',
-    index: '04',
-    title: 'Lajeasy',
-    subtitle: 'Projeto em fase de conexão ao portfólio',
-    category: 'Produto Digital',
-    year: '2026',
-    status: 'Aguardando link do repo',
-    summary:
-      'Espaço reservado para o Lajeasy conforme selecionado. Assim que o repositório ou link público for conectado à conta, os detalhes técnicos, stack exata e capturas reais serão preenchidos aqui sem nenhum dado fictício.',
-    highlights: [
-      'Slot estruturado com a mesma linguagem editorial dos demais cases.',
-      'Pronto para receber descrição técnica, stack real e prints oficiais.',
-      'Atualização rápida a partir do arquivo src/data/profile.ts.',
-    ],
-    stack: ['Em definição via repositório'],
-    visualType: 'lajeasy',
   },
 ];
 

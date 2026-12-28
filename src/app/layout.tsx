@@ -6,7 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Pedro Henrique — Produtos Web, IA & 3D',
   description:
-    'Portfólio de Pedro Henrique (Zeraora-ph): MFE Pré-Moldados (3D), Slothlux (gestão financeira com IA e voz), Alfred Discord Bot e Lajeasy.',
+    'Portfólio de Pedro Henrique (Zeraora-ph): PokéCofre (Pokémon TCG), MFE Pré-Moldados (3D), Slothlux (gestão financeira com IA e voz) e Alfred Discord Bot.',
 };
 
 const themeInitScript = `
@@ -14,7 +14,8 @@ const themeInitScript = `
   try {
     var saved = localStorage.getItem('ph-portfolio-theme');
     var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (isDark) document.documentElement.classList.add('dark');
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   } catch (e) {}
 })();
 `;
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light dark" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -35,7 +37,7 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="antialiased">
+      <body className="antialiased grain-surface">
         <ThemeProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </ThemeProvider>
