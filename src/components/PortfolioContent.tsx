@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Mail, MessageCircle } from 'lucide-react';
 import { FOCUS_AREAS, PROFILE, PROJECTS } from '@/data/profile';
 import { useTheme } from '@/components/ThemeContext';
-import { ActionButton, SelectorTab, SelectorWell } from '@/components/ui/Buttons';
-import { ProjectVisual } from '@/components/ProjectVisual';
+import { ActionButton, IndexTab } from '@/components/ui/Buttons';
+import { ALFRED_LAYERS, ProjectMedia } from '@/components/ProjectVisual';
 
 type FilterKey = 'Todos' | 'Web & IA' | 'Web & 3D' | 'SaaS & IA' | 'Bots & Automação';
 const FILTERS: FilterKey[] = ['Todos', 'Web & IA', 'Web & 3D', 'SaaS & IA', 'Bots & Automação'];
@@ -15,175 +15,231 @@ export function PortfolioContent() {
   const { theme } = useTheme();
   const surface = theme === 'dark' ? 'dark' : 'light';
   const [filter, setFilter] = useState<FilterKey>('Todos');
+  const [heroActiveId, setHeroActiveId] = useState(PROJECTS[0].id);
 
+  const heroProject = PROJECTS.find((p) => p.id === heroActiveId) ?? PROJECTS[0];
   const visibleProjects =
     filter === 'Todos' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+
+  const getCount = (item: FilterKey) =>
+    item === 'Todos' ? PROJECTS.length : PROJECTS.filter((p) => p.category === item).length;
+
+  const isFiltered = filter !== 'Todos';
 
   return (
     <MotionConfig reducedMotion="user">
       <main id="topo" className="min-h-screen">
-        {/* Hero editorial limpo com respiro até a dobra */}
-        <section className="mx-auto max-w-[1200px] px-6 sm:px-10 min-h-[calc(100svh-1px)] flex flex-col justify-between pt-32 sm:pt-40 pb-12 sm:pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl space-y-7 my-auto"
-          >
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-[#215C4B] dark:bg-[#6BC0A6]" />
-              <p className="text-[13px] font-medium text-[#215C4B] dark:text-[#6BC0A6]">
-                {PROFILE.role} · {PROFILE.location}
+        {/* Asymmetric Swiss Studio Hero com Preview Interativo acima da dobra */}
+        <section className="mx-auto max-w-[1360px] px-6 sm:px-10 pt-28 sm:pt-32 pb-16 sm:pb-24 min-h-[calc(100svh-1px)] flex flex-col justify-between">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-start my-auto">
+            {/* Coluna esquerda — declaração forte */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 space-y-8"
+            >
+              <p className="text-[13px] font-medium tracking-[0.01em] text-[#4B4F56] dark:text-[#9AA0A8]">
+                <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold">
+                  {PROFILE.role}
+                </span>
+                <span className="mx-2" aria-hidden="true">
+                  /
+                </span>
+                <span>{PROFILE.location}</span>
               </p>
-            </div>
 
-            <h1 className="text-[38px] sm:text-[56px] lg:text-[66px] font-semibold tracking-[-0.036em] leading-[1.04] text-[#18191B] dark:text-[#F3EFE6]">
-              {PROFILE.headline}
-            </h1>
+              <h1 className="text-[40px] sm:text-[58px] xl:text-[72px] font-semibold tracking-[-0.042em] leading-[0.98] text-[#0D0E10] dark:text-[#F2F3F5]">
+                Produtos web, IA aplicada e experiências 3D feitas para uso real.
+              </h1>
 
-            <p className="max-w-xl text-[16px] sm:text-[18px] leading-[1.6] text-[#52545A] dark:text-[#A5A8AE]">
-              {PROFILE.bio}
-            </p>
+              <p className="max-w-[54ch] text-[16px] sm:text-[18px] leading-[1.58] text-[#4B4F56] dark:text-[#9AA0A8]">
+                {PROFILE.bio}
+              </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-7">
-              <ActionButton href="#projetos" tone="primary" surface={surface}>
-                <span>Ver projetos</span>
-                <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" strokeWidth={1.75} />
-              </ActionButton>
-              <ActionButton
-                href={PROFILE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="secondary"
-                surface={surface}
-              >
-                <span>Falar no WhatsApp</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-              </ActionButton>
-            </div>
-          </motion.div>
+              <div className="pt-2 flex flex-wrap items-center gap-7">
+                <ActionButton href="#projetos" tone="primary" surface={surface}>
+                  <span>Explorar projetos</span>
+                  <ArrowDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" strokeWidth={1.75} />
+                </ActionButton>
+                <ActionButton
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tone="secondary"
+                  surface={surface}
+                >
+                  <span>Falar no WhatsApp</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
+                </ActionButton>
+              </div>
+            </motion.div>
 
-          {/* Índice editorial horizontal sem caixas */}
-          <div className="pt-8 border-t border-[#18191B]/12 dark:border-[#F3EFE6]/12 grid grid-cols-2 sm:grid-cols-4 gap-6 text-[13px]">
-            {PROJECTS.map((project) => (
+            {/* Coluna direita — palco de preview interativo ao vivo */}
+            <div className="lg:col-span-5 space-y-5">
               <a
-                key={project.id}
-                href={`#projeto-${project.id}`}
-                className="group space-y-1 transition-colors"
+                href={`#projeto-${heroProject.id}`}
+                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
+                aria-label={`Ver detalhes de ${heroProject.title}`}
               >
-                <p className="text-[12px] font-semibold tabular-nums text-[#215C4B] dark:text-[#6BC0A6]">
-                  {project.index}
-                </p>
-                <p className="font-medium text-[#18191B] dark:text-[#F3EFE6] group-hover:text-[#215C4B] dark:group-hover:text-[#6BC0A6] transition-colors">
-                  {project.title}
-                </p>
-                <p className="text-[12px] text-[#52545A] dark:text-[#A5A8AE] leading-[1.35]">
-                  {project.category} · {project.status}
-                </p>
+                <div className="relative overflow-hidden bg-[#EAECF0] dark:bg-[#15171A] aspect-[16/10]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={heroProject.id}
+                      initial={{ opacity: 0.2, scale: 1.015 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0.2, scale: 0.99 }}
+                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full"
+                    >
+                      <ProjectMedia project={heroProject} aspectClass="h-full w-full" compact />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </a>
-            ))}
+
+              <div className="divide-y divide-[#0D0E10]/14 dark:divide-[#F2F3F5]/14 border-t border-b border-[#0D0E10]/14 dark:border-[#F2F3F5]/14">
+                {PROJECTS.map((project) => {
+                  const active = project.id === heroProject.id;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onMouseEnter={() => setHeroActiveId(project.id)}
+                      onFocus={() => setHeroActiveId(project.id)}
+                      onClick={() => setHeroActiveId(project.id)}
+                      className="w-full py-3 flex items-center justify-between gap-4 text-left cursor-pointer group transition-colors"
+                    >
+                      <div className="flex items-baseline gap-3 min-w-0">
+                        <span
+                          className={`text-[12px] font-semibold tabular-nums shrink-0 transition-colors ${
+                            active
+                              ? 'text-[#C8400C] dark:text-[#FF6B35]'
+                              : 'text-[#4B4F56] dark:text-[#9AA0A8]'
+                          }`}
+                        >
+                          {project.index}
+                        </span>
+                        <span
+                          className={`text-[14px] font-medium truncate transition-colors ${
+                            active
+                              ? 'text-[#0D0E10] dark:text-[#F2F3F5]'
+                              : 'text-[#4B4F56] group-hover:text-[#0D0E10] dark:text-[#9AA0A8] dark:group-hover:text-[#F2F3F5]'
+                          }`}
+                        >
+                          {project.title}
+                        </span>
+                      </div>
+                      <span className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8] shrink-0">
+                        {project.category}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-10 flex items-center justify-between text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
+            <span>{PROFILE.handle} · Portfólio selecionado</span>
+            <span className="tabular-nums">04 projetos reais · 2026</span>
           </div>
         </section>
 
-        {/* Projects Showcase */}
+        {/* Galeria Assimétrica / Bento */}
         <section
           id="projetos"
-          className="mx-auto max-w-[1200px] px-6 sm:px-10 py-20 sm:py-28 border-t border-[#18191B]/12 dark:border-[#F3EFE6]/12"
+          className="mx-auto max-w-[1360px] px-6 sm:px-10 py-20 sm:py-28 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-10 border-b border-[#18191B]/12 dark:border-[#F3EFE6]/12">
-            <div className="space-y-1.5">
-              <p className="text-[13px] font-medium text-[#52545A] dark:text-[#A5A8AE]">
-                Seleção de trabalhos reais
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 border-b border-[#0D0E10]/14 dark:border-[#F2F3F5]/14">
+            <div className="pb-6 space-y-1.5">
+              <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#C8400C] dark:text-[#FF6B35]">
+                Índice de projetos
               </p>
-              <h2 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.028em] text-[#18191B] dark:text-[#F3EFE6]">
-                Projetos em destaque
+              <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.032em] text-[#0D0E10] dark:text-[#F2F3F5]">
+                Trabalhos em produção
               </h2>
             </div>
 
-            <SelectorWell aria-label="Filtrar projetos por categoria">
+            <div
+              role="tablist"
+              aria-label="Filtrar projetos por categoria"
+              className="flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {FILTERS.map((item) => (
-                <SelectorTab
+                <IndexTab
                   key={item}
                   selected={filter === item}
-                  indicatorId="portfolio-filter-cap"
+                  count={getCount(item)}
+                  indicatorId="swiss-filter-underline"
                   onClick={() => setFilter(item)}
                 >
                   {item}
-                </SelectorTab>
+                </IndexTab>
               ))}
-            </SelectorWell>
+            </div>
           </div>
 
-          <div className="divide-y divide-[#18191B]/12 dark:divide-[#F3EFE6]/12">
-            {visibleProjects.map((project, idx) => {
-              const reversed = idx % 2 === 1;
-              return (
-                <motion.article
-                  key={project.id}
-                  id={`projeto-${project.id}`}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.08 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="py-14 sm:py-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center scroll-mt-20"
-                >
-                  <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
-                    {project.liveUrl || project.repoUrl ? (
-                      <a
-                        href={project.liveUrl ?? project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Abrir ${project.title}`}
-                        className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#215C4B] dark:focus-visible:outline-[#6BC0A6] rounded-[6px]"
-                      >
-                        <ProjectVisual project={project} />
-                      </a>
-                    ) : (
-                      <ProjectVisual project={project} />
-                    )}
-                  </div>
+          {/* Layout assimétrico quando em Todos; limpo em coluna única/par quando filtrado */}
+          <div className="mt-14 grid lg:grid-cols-12 gap-x-10 gap-y-20">
+            {visibleProjects.map((project) => {
+              // Protagonista (01 PokéCofre) em largura total
+              if (!isFiltered && project.id === 'pokecofre') {
+                return (
+                  <motion.article
+                    key={project.id}
+                    id={`projeto-${project.id}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.08 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="lg:col-span-12 pb-16 border-b border-[#0D0E10]/14 dark:border-[#F2F3F5]/14 scroll-mt-20"
+                  >
+                    <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                      <div className="lg:col-span-8">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
+                          aria-label={`Abrir ${project.title}`}
+                        >
+                          <ProjectMedia project={project} aspectClass="aspect-[16/9]" />
+                        </a>
+                      </div>
 
-                  <div className={`lg:col-span-5 space-y-5 ${reversed ? 'lg:order-1' : ''}`}>
-                    <div className="flex items-center gap-3 text-[12px] font-medium text-[#52545A] dark:text-[#A5A8AE]">
-                      <span className="text-[#215C4B] dark:text-[#6BC0A6] font-semibold tabular-nums">
-                        {project.index}
-                      </span>
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.status}</span>
-                    </div>
+                      <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-6">
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
+                            <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
+                              {project.index} · Destaque
+                            </span>
+                            <span>
+                              {project.category} · {project.status}
+                            </span>
+                          </div>
 
-                    <div className="space-y-2">
-                      <h3 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.028em] leading-[1.1] text-[#18191B] dark:text-[#F3EFE6]">
-                        {project.title}
-                      </h3>
-                      <p className="text-[15px] font-medium text-[#52545A] dark:text-[#A5A8AE]">
-                        {project.subtitle}
-                      </p>
-                    </div>
+                          <h3 className="text-[32px] sm:text-[40px] font-semibold tracking-[-0.035em] leading-[1.04] text-[#0D0E10] dark:text-[#F2F3F5]">
+                            {project.title}
+                          </h3>
 
-                    <p className="text-[14px] sm:text-[15px] leading-[1.65] text-[#52545A] dark:text-[#A5A8AE]">
-                      {project.summary}
-                    </p>
+                          <p className="text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
+                            {project.summary}
+                          </p>
 
-                    <ul className="space-y-2.5 pt-1 text-[13px] sm:text-[14px] text-[#18191B] dark:text-[#F3EFE6]">
-                      {project.highlights.map((h) => (
-                        <li key={h} className="flex gap-2.5">
-                          <span aria-hidden="true" className="text-[#215C4B] dark:text-[#6BC0A6] shrink-0">
-                            —
-                          </span>
-                          <span className="leading-[1.52]">{h}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          <ul className="space-y-2 pt-2 border-t border-[#0D0E10]/12 dark:border-[#F2F3F5]/12 text-[13px] text-[#0D0E10] dark:text-[#F2F3F5]">
+                            {project.highlights.map((h) => (
+                              <li key={h} className="leading-[1.5]">
+                                {h}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-                    <p className="pt-2 text-[12px] font-medium text-[#52545A] dark:text-[#A5A8AE]">
-                      {project.stack.join(' · ')}
-                    </p>
-
-                    {(project.liveUrl || project.repoUrl) && (
-                      <div className="pt-3 flex flex-wrap items-center gap-6">
-                        {project.liveUrl && (
+                        <div className="space-y-5 pt-2">
+                          <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
+                            {project.stack.join(' / ')}
+                          </p>
                           <ActionButton
                             href={project.liveUrl}
                             target="_blank"
@@ -191,24 +247,155 @@ export function PortfolioContent() {
                             tone="primary"
                             surface={surface}
                           >
-                            <span>Visitar projeto</span>
+                            <span>Visitar PokéCofre</span>
                             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
                           </ActionButton>
-                        )}
-                        {project.repoUrl && (
-                          <ActionButton
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tone={project.liveUrl ? 'secondary' : 'primary'}
-                            surface={surface}
-                          >
-                            <Github className="h-4 w-4" strokeWidth={1.75} />
-                            <span>Código no GitHub</span>
-                          </ActionButton>
-                        )}
+                        </div>
                       </div>
-                    )}
+                    </div>
+                  </motion.article>
+                );
+              }
+
+              // Caso técnico Alfred (04) em faixa horizontal arquitetônica
+              if (!isFiltered && project.id === 'alfred') {
+                return (
+                  <motion.article
+                    key={project.id}
+                    id={`projeto-${project.id}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.08 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="lg:col-span-12 pt-14 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14 scroll-mt-20 space-y-10"
+                  >
+                    <div className="grid lg:grid-cols-12 gap-8 items-end">
+                      <div className="lg:col-span-7 space-y-3">
+                        <p className="text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
+                          <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
+                            {project.index}
+                          </span>
+                          <span className="mx-2">/</span>
+                          <span>{project.category}</span>
+                          <span className="mx-2">/</span>
+                          <span>{project.status}</span>
+                        </p>
+                        <h3 className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.032em] leading-[1.06] text-[#0D0E10] dark:text-[#F2F3F5]">
+                          {project.title}
+                        </h3>
+                        <p className="max-w-[60ch] text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <div className="lg:col-span-5 flex lg:justify-end">
+                        <ActionButton
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tone="primary"
+                          surface={surface}
+                        >
+                          <Github className="h-4 w-4" strokeWidth={1.75} />
+                          <span>Código no GitHub</span>
+                        </ActionButton>
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14">
+                      {ALFRED_LAYERS.map((layer) => (
+                        <div key={layer.stage} className="space-y-3">
+                          <p className="text-[12px] font-semibold text-[#C8400C] dark:text-[#FF6B35] tabular-nums">
+                            {layer.index} · {layer.stage}
+                          </p>
+                          <ul className="space-y-1.5 text-[14px] text-[#0D0E10] dark:text-[#F2F3F5]">
+                            {layer.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
+                      {project.stack.join(' / ')}
+                    </p>
+                  </motion.article>
+                );
+              }
+
+              // Par de galeria (02 MFE & 03 Slothlux) ou item filtrado
+              return (
+                <motion.article
+                  key={project.id}
+                  id={`projeto-${project.id}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className={`${
+                    isFiltered ? 'lg:col-span-12 max-w-4xl' : 'lg:col-span-6'
+                  } flex flex-col scroll-mt-20 space-y-6`}
+                >
+                  <a
+                    href={project.liveUrl ?? project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
+                    aria-label={`Abrir ${project.title}`}
+                  >
+                    <ProjectMedia project={project} aspectClass="aspect-[16/10]" />
+                  </a>
+
+                  <div className="space-y-4 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
+                      <span className="text-[#C8400C] dark:text-[#FF6B35] font-semibold tabular-nums">
+                        {project.index}
+                      </span>
+                      <span>
+                        {project.category} · {project.status}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0D0E10] dark:text-[#F2F3F5]">
+                        {project.title}
+                      </h3>
+                      <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <p className="text-[12px] text-[#4B4F56] dark:text-[#9AA0A8] mt-auto pt-2">
+                      {project.stack.join(' / ')}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-6">
+                      {project.liveUrl && (
+                        <ActionButton
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tone="secondary"
+                          surface={surface}
+                        >
+                          <span>Visitar projeto</span>
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
+                        </ActionButton>
+                      )}
+                      {project.repoUrl && (
+                        <ActionButton
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tone="secondary"
+                          surface={surface}
+                        >
+                          <Github className="h-4 w-4" strokeWidth={1.75} />
+                          <span>Código no GitHub</span>
+                        </ActionButton>
+                      )}
+                    </div>
                   </div>
                 </motion.article>
               );
@@ -216,55 +403,56 @@ export function PortfolioContent() {
           </div>
         </section>
 
-        {/* Focus Areas */}
+        {/* Ledger Horizontal de Atuação */}
         <section
-          id="areas"
-          className="mx-auto max-w-[1200px] px-6 sm:px-10 py-20 sm:py-24 border-t border-[#18191B]/12 dark:border-[#F3EFE6]/12"
+          id="atuacao"
+          className="mx-auto max-w-[1360px] px-6 sm:px-10 py-20 sm:py-24 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
         >
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4 space-y-2">
-              <p className="text-[13px] font-medium text-[#215C4B] dark:text-[#6BC0A6]">
-                Atuação
-              </p>
-              <h2 className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.15] text-[#18191B] dark:text-[#F3EFE6]">
-                Do conceito à publicação
-              </h2>
-            </div>
+          <div className="mb-12 space-y-1.5">
+            <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#C8400C] dark:text-[#FF6B35]">
+              Atuação
+            </p>
+            <h2 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.03em] text-[#0D0E10] dark:text-[#F2F3F5]">
+              Do conceito à publicação
+            </h2>
+          </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#18191B]/12 dark:divide-[#F3EFE6]/12">
-              {FOCUS_AREAS.map((area) => (
-                <div
-                  key={area.label}
-                  className="py-5 first:pt-0 grid sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
-                >
-                  <h3 className="sm:col-span-4 text-[16px] font-semibold text-[#18191B] dark:text-[#F3EFE6]">
-                    {area.label}
-                  </h3>
-                  <p className="sm:col-span-8 text-[14px] sm:text-[15px] leading-[1.6] text-[#52545A] dark:text-[#A5A8AE]">
-                    {area.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+            {FOCUS_AREAS.map((area, idx) => (
+              <div
+                key={area.label}
+                className="border-t border-[#0D0E10]/20 dark:border-[#F2F3F5]/20 pt-5 space-y-3"
+              >
+                <span className="text-[12px] font-semibold text-[#C8400C] dark:text-[#FF6B35] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#0D0E10] dark:text-[#F2F3F5]">
+                  {area.label}
+                </h3>
+                <p className="text-[14px] leading-[1.6] text-[#4B4F56] dark:text-[#9AA0A8]">
+                  {area.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Contact & Footer */}
+        {/* Footer / Contato de Alto Contraste */}
         <footer
           id="contato"
-          className="mx-auto max-w-[1200px] px-6 sm:px-10 pt-20 pb-14 border-t border-[#18191B]/12 dark:border-[#F3EFE6]/12"
+          className="mx-auto max-w-[1360px] px-6 sm:px-10 pt-20 pb-12 border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 pb-16">
-            <div className="space-y-3 max-w-xl">
-              <p className="text-[13px] font-medium text-[#215C4B] dark:text-[#6BC0A6]">
+          <div className="grid lg:grid-cols-12 gap-10 items-end pb-16">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#C8400C] dark:text-[#FF6B35]">
                 Contato direto
               </p>
-              <h2 className="text-[30px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#18191B] dark:text-[#F3EFE6]">
-                Vamos tirar seu próximo projeto do papel?
+              <h2 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.036em] leading-[1.03] text-[#0D0E10] dark:text-[#F2F3F5]">
+                Tem uma ideia? Vamos colocar em produção.
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-7">
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-7">
               <ActionButton
                 href={PROFILE.whatsappUrl}
                 target="_blank"
@@ -294,7 +482,7 @@ export function PortfolioContent() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#18191B]/10 dark:border-[#F3EFE6]/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[12px] text-[#52545A] dark:text-[#A5A8AE]">
+          <div className="pt-6 border-t border-[#0D0E10]/12 dark:border-[#F2F3F5]/12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[12px] text-[#4B4F56] dark:text-[#9AA0A8]">
             <span>
               {PROFILE.name} · {PROFILE.handle}
             </span>

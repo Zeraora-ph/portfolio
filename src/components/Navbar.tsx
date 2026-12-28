@@ -15,7 +15,7 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 48);
+      setScrolled(y > 40);
 
       const delta = y - lastYRef.current;
       lastYRef.current = y;
@@ -49,39 +49,39 @@ export function Navbar() {
       style={{
         transform: hidden ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
         transition:
-          'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, border-color 240ms ease',
+          'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease',
       }}
       className={`fixed top-0 left-0 right-0 z-50 ${
         scrolled
-          ? 'bg-[#F5F1E8]/86 dark:bg-[#18191B]/84 backdrop-blur-md border-b border-[#18191B]/10 dark:border-[#F3EFE6]/10'
+          ? 'bg-[#F4F5F6]/90 dark:bg-[#0D0E10]/90 backdrop-blur-md border-b border-[#0D0E10]/12 dark:border-[#F2F3F5]/12'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 h-16 flex items-center justify-between">
+      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 h-16 flex items-center justify-between">
         <a
           href="#topo"
-          className="text-[15px] font-semibold tracking-[-0.02em] text-[#18191B] dark:text-[#F3EFE6]"
+          className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#0D0E10] dark:text-[#F2F3F5]"
         >
-          {PROFILE.name}
-          <span className="text-[#215C4B] dark:text-[#6BC0A6]">.</span>
+          <span aria-hidden="true" className="h-2 w-2 bg-[#C8400C] dark:bg-[#FF6B35]" />
+          <span>{PROFILE.name}</span>
         </a>
 
-        <nav aria-label="Navegação principal" className="flex items-center gap-6 sm:gap-8">
+        <nav aria-label="Navegação principal" className="flex items-center gap-6 sm:gap-9">
           <a
             href="#projetos"
-            className="hidden sm:inline text-[13px] font-medium text-[#52545A] hover:text-[#18191B] dark:text-[#A5A8AE] dark:hover:text-[#F3EFE6] transition-colors"
+            className="hidden sm:inline text-[13px] font-medium text-[#4B4F56] hover:text-[#0D0E10] dark:text-[#9AA0A8] dark:hover:text-[#F2F3F5] transition-colors"
           >
             Projetos
           </a>
           <a
-            href="#areas"
-            className="hidden sm:inline text-[13px] font-medium text-[#52545A] hover:text-[#18191B] dark:text-[#A5A8AE] dark:hover:text-[#F3EFE6] transition-colors"
+            href="#atuacao"
+            className="hidden sm:inline text-[13px] font-medium text-[#4B4F56] hover:text-[#0D0E10] dark:text-[#9AA0A8] dark:hover:text-[#F2F3F5] transition-colors"
           >
             Atuação
           </a>
           <a
             href="#contato"
-            className="text-[13px] font-medium text-[#52545A] hover:text-[#18191B] dark:text-[#A5A8AE] dark:hover:text-[#F3EFE6] transition-colors"
+            className="text-[13px] font-medium text-[#4B4F56] hover:text-[#0D0E10] dark:text-[#9AA0A8] dark:hover:text-[#F2F3F5] transition-colors"
           >
             Contato
           </a>
@@ -91,7 +91,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
             title={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#18191B] dark:text-[#F3EFE6] hover:text-[#215C4B] dark:hover:text-[#6BC0A6] hover:bg-[#18191B]/5 dark:hover:bg-[#F3EFE6]/8 transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center text-[#0D0E10] dark:text-[#F2F3F5] hover:text-[#C8400C] dark:hover:text-[#FF6B35] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" strokeWidth={1.75} />

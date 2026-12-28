@@ -1,137 +1,106 @@
 'use client';
 
-import { useCallback, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ProjectItem } from '@/data/profile';
 
-/**
- * Superfície com iluminação Spotlight contida e reativa ao cursor.
- * Sem bordas soltas, sem neon e sem estourar o branco da imagem.
- */
-function SpotlightFrame({
-  children,
-  className = '',
+export const ALFRED_LAYERS = [
+  {
+    index: '01',
+    stage: 'Entrada',
+    items: ['Texto & slash commands', 'Voz com wake word', 'Whisper STT'],
+  },
+  {
+    index: '02',
+    stage: 'Cérebro IA',
+    items: ['Groq · Llama 3.3', 'OpenRouter fallback', 'Ollama local · Qwen 2.5'],
+  },
+  {
+    index: '03',
+    stage: 'Memória RAG',
+    items: ['SQLite3 persistente', 'nomic-embed-text', 'Painel web admin'],
+  },
+  {
+    index: '04',
+    stage: 'Saída & Áudio',
+    items: ['TTS 3 camadas', 'Lavalink v4 dual-bot', 'Audio ducking'],
+  },
+];
+
+export function ProjectMedia({
+  project,
+  aspectClass = 'aspect-[16/10]',
+  compact = false,
 }: {
-  children: ReactNode;
-  className?: string;
+  project: ProjectItem;
+  aspectClass?: string;
+  compact?: boolean;
 }) {
-  const [pos, setPos] = useState({ x: 50, y: 50, active: false });
-
-  const handleMove = useCallback((event: MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    setPos({ x, y, active: true });
-  }, []);
-
-  const handleLeave = useCallback(() => {
-    setPos((prev) => ({ ...prev, active: false }));
-  }, []);
-
-  return (
-    <div
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      className={`group relative overflow-hidden rounded-[6px] bg-[#ECE7DB] dark:bg-[#202226] aspect-[16/10] shadow-[0_18px_42px_-26px_rgba(24,25,27,0.34)] dark:shadow-[0_22px_50px_-24px_rgba(0,0,0,0.68)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${className}`}
-    >
-      {children}
-
-      {/* Luz especular sutil guiada pelo cursor */}
-      <div
-        aria-hidden="true"
-        style={{
-          opacity: pos.active ? 1 : 0,
-          background: `radial-gradient(460px circle at ${pos.x}% ${pos.y}%, rgba(255, 252, 244, 0.14), transparent 58%)`,
-          transition: 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-        className="pointer-events-none absolute inset-0 mix-blend-soft-light"
-      />
-    </div>
-  );
-}
-
-export function ProjectVisual({ project }: { project: ProjectItem }) {
   if (project.visualType === 'pokecofre') {
     return (
-      <SpotlightFrame>
+      <div className={`relative overflow-hidden bg-[#EAECF0] dark:bg-[#15171A] ${aspectClass}`}>
         <img
           src="/projects/pokecofre-light.png"
-          alt="Interface inicial do PokéCofre em tema claro exibindo cotações de Pokémon TCG e destaque Zeraora V"
+          alt="Interface inicial do PokéCofre em tema claro"
           className="h-full w-full object-cover object-top dark:hidden transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
         <img
           src="/projects/pokecofre-dark.png"
-          alt="Interface inicial do PokéCofre em tema escuro exibindo cotações de Pokémon TCG e destaque Zeraora V"
+          alt="Interface inicial do PokéCofre em tema escuro"
           className="hidden h-full w-full object-cover object-top dark:block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
-      </SpotlightFrame>
+      </div>
     );
   }
 
   if (project.visualType === 'mfe') {
     return (
-      <SpotlightFrame>
+      <div className={`relative overflow-hidden bg-[#EAECF0] dark:bg-[#15171A] ${aspectClass}`}>
         <img
           src="/projects/mfe-light.jpg"
           alt="Showcase arquitetônico da MFE Pré-Moldados em tema claro"
-          className="h-full w-full object-cover dark:hidden transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+          className="h-full w-full object-cover object-center dark:hidden transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
         <img
           src="/projects/mfe-dark.jpg"
           alt="Showcase arquitetônico da MFE Pré-Moldados em tema escuro"
-          className="hidden h-full w-full object-cover dark:block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+          className="hidden h-full w-full object-cover object-center dark:block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
         />
-      </SpotlightFrame>
+      </div>
     );
   }
 
   if (project.visualType === 'slothlux') {
     return (
-      <SpotlightFrame>
+      <div className={`relative overflow-hidden bg-[#EAECF0] dark:bg-[#15171A] ${aspectClass}`}>
         <img
           src="/projects/slothlux.png"
           alt="Interface inicial da plataforma financeira Slothlux"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+          className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
         />
-      </SpotlightFrame>
+      </div>
     );
   }
 
-  const layers = [
-    {
-      stage: 'Entrada',
-      items: ['Texto & slash commands', 'Voz com wake word', 'Whisper STT'],
-    },
-    {
-      stage: 'Cérebro IA',
-      items: ['Groq · Llama 3.3', 'OpenRouter fallback', 'Ollama local · Qwen 2.5'],
-    },
-    {
-      stage: 'Memória RAG',
-      items: ['SQLite3 persistente', 'nomic-embed-text', 'Painel web admin'],
-    },
-    {
-      stage: 'Saída & Áudio',
-      items: ['TTS 3 camadas', 'Lavalink v4 dual-bot', 'Audio ducking'],
-    },
-  ];
-
   return (
-    <SpotlightFrame className="p-7 sm:p-10 flex flex-col justify-between">
-      <div className="flex items-center justify-between text-[12px] font-medium text-[#52545A] dark:text-[#A5A8AE]">
+    <div
+      className={`bg-[#EAECF0] dark:bg-[#15171A] ${aspectClass} ${
+        compact ? 'p-6' : 'p-7 sm:p-10'
+      } flex flex-col justify-between`}
+    >
+      <div className="flex items-center justify-between text-[12px] font-medium text-[#4B4F56] dark:text-[#9AA0A8]">
         <span>Arquitetura modular</span>
         <span>Node.js · discord.js v14</span>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-8 gap-y-6 my-auto pt-4">
-        {layers.map((layer) => (
+      <div className="grid grid-cols-2 gap-x-6 gap-y-5 my-auto pt-3">
+        {ALFRED_LAYERS.map((layer) => (
           <div
             key={layer.stage}
-            className="border-t border-[#18191B]/14 dark:border-[#F3EFE6]/14 pt-3 space-y-1.5"
+            className="border-t border-[#0D0E10]/16 dark:border-[#F2F3F5]/16 pt-2.5 space-y-1"
           >
-            <p className="text-[12px] font-semibold text-[#215C4B] dark:text-[#6BC0A6]">
-              {layer.stage}
+            <p className="text-[11px] font-semibold text-[#C8400C] dark:text-[#FF6B35] tabular-nums">
+              {layer.index} · {layer.stage}
             </p>
-            <ul className="space-y-1 text-[13px] text-[#18191B] dark:text-[#F3EFE6] leading-[1.4]">
+            <ul className="space-y-0.5 text-[12px] text-[#0D0E10] dark:text-[#F2F3F5] leading-[1.35]">
               {layer.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -139,10 +108,6 @@ export function ProjectVisual({ project }: { project: ProjectItem }) {
           </div>
         ))}
       </div>
-
-      <p className="text-[12px] text-[#52545A] dark:text-[#A5A8AE]">
-        Baseado no README oficial de Zeraora-ph/alfred-discord-bot
-      </p>
-    </SpotlightFrame>
+    </div>
   );
 }

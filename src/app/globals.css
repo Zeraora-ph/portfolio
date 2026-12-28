@@ -4,34 +4,34 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #F5F1E8;
-  --bg-surface: #ECE7DB;
-  --bg-well: #E6E0D2;
-  --bg-cap: #FAF8F3;
-  --ink-primary: #18191B;
-  --ink-secondary: #52545A;
-  --accent: #215C4B;
-  --accent-hover: #1A4A3C;
-  --accent-highlight: #2E7A64;
-  --line-subtle: rgba(24, 25, 27, 0.12);
-  --scrollbar-track: #ECE7DB;
-  --scrollbar-thumb: #9A9890;
+  --bg-page: #F4F5F6;
+  --bg-plane: #EAECF0;
+  --bg-plane-strong: #E1E4E9;
+  --ink-primary: #0D0E10;
+  --ink-secondary: #4B4F56;
+  --accent: #C8400C;
+  --accent-hover: #A83408;
+  --accent-ink: #FFFFFF;
+  --line-subtle: rgba(13, 14, 16, 0.14);
+  --line-strong: rgba(13, 14, 16, 0.28);
+  --scrollbar-track: #EAECF0;
+  --scrollbar-thumb: #8A8F98;
 }
 
 .dark {
   color-scheme: dark;
-  --bg-page: #18191B;
-  --bg-surface: #202226;
-  --bg-well: #131416;
-  --bg-cap: #282B30;
-  --ink-primary: #F3EFE6;
-  --ink-secondary: #A5A8AE;
-  --accent: #6BC0A6;
-  --accent-hover: #82CFB7;
-  --accent-highlight: #97DCC6;
-  --line-subtle: rgba(243, 239, 230, 0.12);
-  --scrollbar-track: #1D1F22;
-  --scrollbar-thumb: #595D66;
+  --bg-page: #0D0E10;
+  --bg-plane: #15171A;
+  --bg-plane-strong: #1C1F24;
+  --ink-primary: #F2F3F5;
+  --ink-secondary: #9AA0A8;
+  --accent: #FF6B35;
+  --accent-hover: #FF8254;
+  --accent-ink: #0D0E10;
+  --line-subtle: rgba(242, 243, 245, 0.14);
+  --line-strong: rgba(242, 243, 245, 0.3);
+  --scrollbar-track: #15171A;
+  --scrollbar-thumb: #59606B;
 }
 
 html {
@@ -44,11 +44,11 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-page);
   color: var(--ink-primary);
   overflow-x: hidden;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 html.lenis,
@@ -68,68 +68,40 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Primary tactile physical key — relief + subtle top specular bevel, zero loose frame */
-.tactile-key {
-  position: relative;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #276B57 0%, #1E5444 100%);
-  color: #FAF8F3;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 2px 4px rgba(24, 25, 27, 0.14),
-    0 8px 20px -6px rgba(33, 92, 75, 0.34);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+/* Sharp Swiss flat action block — zero loose border, crisp corner geometry */
+.swiss-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 2px;
+  background-color: var(--ink-primary);
+  color: var(--bg-page);
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tactile-key:hover {
-  filter: brightness(1.06);
-  transform: translate3d(0, -1px, 0);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
-    0 4px 8px rgba(24, 25, 27, 0.16),
-    0 12px 24px -6px rgba(33, 92, 75, 0.42);
+.swiss-cta:hover {
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-.tactile-key:active {
+.swiss-cta:active {
   transform: translate3d(0, 1px, 0);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.26),
-    0 1px 2px rgba(24, 25, 27, 0.14);
 }
 
-.dark .tactile-key {
-  background: linear-gradient(180deg, #7BCAB2 0%, #5EB49A 100%);
-  color: #111614;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 2px 6px rgba(0, 0, 0, 0.36),
-    0 10px 24px -8px rgba(107, 192, 166, 0.28);
-}
-
-.dark .tactile-key:hover {
-  filter: brightness(1.05);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.56),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 4px 10px rgba(0, 0, 0, 0.42),
-    0 14px 28px -8px rgba(107, 192, 166, 0.36);
-}
-
-/* Bare editorial typographic link with animated hairline underline */
-.editorial-action {
+/* Bare typographic secondary link with directional hairline underline */
+.swiss-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   color: var(--ink-primary);
   font-weight: 500;
   transition: color 180ms ease;
 }
 
-.editorial-action::after {
+.swiss-link::after {
   content: '';
   position: absolute;
   left: 0;
@@ -139,77 +111,24 @@ html.lenis body {
   background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.editorial-action:hover {
+.swiss-link:hover {
   color: var(--accent);
 }
 
-.editorial-action:hover::after {
+.swiss-link:hover::after {
   transform: scaleX(1);
 }
 
-/* Sculpted low-relief inset well (zero loose border) */
-.recessed-well {
-  background-color: var(--bg-well);
-  border-radius: 8px;
-  box-shadow:
-    inset 0 1.5px 4px rgba(24, 25, 27, 0.1),
-    inset 0 0 0 1px rgba(24, 25, 27, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.dark .recessed-well {
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.55),
-    0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-/* Elevated high-relief active cap inside the well */
-.elevated-cap {
-  background-color: var(--bg-cap);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 1px 3px rgba(24, 25, 27, 0.12),
-    0 4px 10px -2px rgba(24, 25, 27, 0.08);
-}
-
-.dark .elevated-cap {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 2px 6px rgba(0, 0, 0, 0.45);
-}
-
-/* Subtle paper grain atmosphere */
-.grain-surface {
-  position: relative;
-}
-
-.grain-surface::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.028;
-  background-image: radial-gradient(rgba(24, 25, 27, 0.9) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-}
-
-.dark .grain-surface::before {
-  opacity: 0.035;
-  background-image: radial-gradient(rgba(243, 239, 230, 0.85) 0.5px, transparent 0.5px);
-}
-
 ::selection {
-  background-color: rgba(33, 92, 75, 0.2);
+  background-color: rgba(200, 64, 12, 0.18);
   color: var(--ink-primary);
 }
 
 .dark ::selection {
-  background-color: rgba(107, 192, 166, 0.28);
+  background-color: rgba(255, 107, 53, 0.28);
   color: #ffffff;
 }
 
@@ -217,17 +136,15 @@ html.lenis body {
   html {
     scroll-behavior: auto;
   }
-  .tactile-key,
-  .editorial-action::after {
+  .swiss-cta,
+  .swiss-link::after {
     transition-duration: 120ms;
   }
-  .tactile-key:hover,
-  .tactile-key:active {
+  .swiss-cta:active {
     transform: none;
   }
 }
 
-/* Legacy scrollbar fallback for older WebKit/Blink engines */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 10px;

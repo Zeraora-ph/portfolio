@@ -19,28 +19,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem('ph-portfolio-theme');
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const applyTheme = (next: Theme) => {
-      setTheme(next);
-      document.documentElement.classList.toggle('dark', next === 'dark');
-      document.documentElement.style.colorScheme = next;
-    };
-
-    if (stored === 'dark' || stored === 'light') {
-      applyTheme(stored);
-    } else {
-      applyTheme(media.matches ? 'dark' : 'light');
-    }
-
-    const onSystemChange = (event: MediaQueryListEvent) => {
-      if (!window.localStorage.getItem('ph-portfolio-theme')) {
-        applyTheme(event.matches ? 'dark' : 'light');
-      }
-    };
-
-    media.addEventListener('change', onSystemChange);
-    return () => media.removeEventListener('change', onSystemChange);
+    const initial: Theme = stored === 'dark' ? 'dark' : 'light';
+    setTheme(initial);
+    document.documentElement.classList.toggle('dark', initial === 'dark');
+    document.documentElement.style.colorScheme = initial;
   }, []);
 
   const toggleTheme = () => {
