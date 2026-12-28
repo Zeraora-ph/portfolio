@@ -21,99 +21,65 @@ function PinnedProjectSlide({
   project,
   index,
   progress,
+  isActive,
   surface,
 }: {
   project: ProjectItem;
   index: number;
   progress: MotionValue<number>;
+  isActive: boolean;
   surface: 'light' | 'dark';
 }) {
   const step = 1 / TOTAL;
   const start = index * step;
   const end = (index + 1) * step;
 
-  // Janelas suaves de entrada, foco total e saída (compositor-only: transform + opacity)
-  const enterStart = index === 0 ? 0 : Math.max(0, start - 0.045);
-  const enterEnd = index === 0 ? 0.001 : start + 0.06;
-  const exitStart = index === TOTAL - 1 ? 1 : end - 0.06;
-  const exitEnd = index === TOTAL - 1 ? 1.001 : Math.min(1, end + 0.04);
+  // Animação física contínua vinculada ao scroll (compositor-only: transform + opacity)
+  const localProgress = useTransform(progress, [start, end], [0, 1], { clamp: true });
 
-  const opacity = useTransform(
-    progress,
-    index === 0
-      ? [0, exitStart, exitEnd]
-      : index === TOTAL - 1
-      ? [enterStart, enterEnd, 1]
-      : [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [1, 1, 0] : index === TOTAL - 1 ? [0, 1, 1] : [0, 1, 1, 0]
-  );
-
-  // A lâmina do projeto sobe de baixo como uma carta saindo do envelope/deck e recua suavemente
   const mediaY = useTransform(
-    progress,
+    localProgress,
+    [0, 0.22, 0.78, 1],
     index === 0
-      ? [0, exitStart, exitEnd]
+      ? ['0%', '0%', '0%', '-10%']
       : index === TOTAL - 1
-      ? [enterStart, enterEnd, 1]
-      : [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0
-      ? ['0%', '0%', '-10%']
-      : index === TOTAL - 1
-      ? ['18%', '0%', '0%']
-      : ['18%', '0%', '0%', '-10%']
+      ? ['16%', '0%', '0%', '0%']
+      : ['16%', '0%', '0%', '-10%']
   );
 
   const mediaScale = useTransform(
-    progress,
+    localProgress,
+    [0, 0.22, 0.78, 1],
     index === 0
-      ? [0, exitStart, exitEnd]
+      ? [1, 1, 1, 0.94]
       : index === TOTAL - 1
-      ? [enterStart, enterEnd, 1]
-      : [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [1, 1, 0.94] : index === TOTAL - 1 ? [0.92, 1, 1] : [0.92, 1, 1, 0.94]
+      ? [0.92, 1, 1, 1]
+      : [0.92, 1, 1, 0.94]
   );
 
   const mediaRotateX = useTransform(
-    progress,
-    index === 0
-      ? [0, exitStart, exitEnd]
-      : index === TOTAL - 1
-      ? [enterStart, enterEnd, 1]
-      : [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [0, 0, -4] : index === TOTAL - 1 ? [6, 0, 0] : [6, 0, 0, -4]
+    localProgress,
+    [0, 0.22, 0.78, 1],
+    index === 0 ? [0, 0, 0, -4] : index === TOTAL - 1 ? [6, 0, 0, 0] : [6, 0, 0, -4]
   );
 
   const textY = useTransform(
-    progress,
-    index === 0
-      ? [0, exitStart, exitEnd]
-      : index === TOTAL - 1
-      ? [enterStart, enterEnd, 1]
-      : [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0
-      ? [0, 0, -28]
-      : index === TOTAL - 1
-      ? [36, 0, 0]
-      : [36, 0, 0, -28]
+    localProgress,
+    [0, 0.22, 0.78, 1],
+    index === 0 ? [0, 0, 0, -24] : index === TOTAL - 1 ? [28, 0, 0, 0] : [28, 0, 0, -24]
   );
-
-  // Só mantém clique ativo na lâmina em foco
-  const [isInteractive, setIsInteractive] = useState(index === 0);
-
-  useMotionValueEvent(progress, 'change', (latest) => {
-    const active = Math.min(TOTAL - 1, Math.max(0, Math.floor(latest * TOTAL)));
-    setIsInteractive(active === index);
-  });
 
   return (
     <motion.article
+      animate={{ opacity: isActive ? 1 : 0 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       style={{
-        opacity,
-        pointerEvents: isInteractive ? 'auto' : 'none',
-        zIndex: isInteractive ? 20 : 10,
+        pointerEvents: isActive ? 'auto' : 'none',
+        visibility: isActive ? 'visible' : 'hidden',
+        zIndex: isActive ? 20 : 1,
       }}
-      aria-hidden={!isInteractive}
-      className="absolute inset-0 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+      aria-hidden={!isActive}
+      className="absolute inset-0 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#F4F5F6] dark:bg-[#0D0E10]"
     >
       {/* Palco visual com efeito de lâmina saindo do deck em perspectiva */}
       <div className="lg:col-span-7 [perspective:1200px]">
@@ -130,7 +96,7 @@ function PinnedProjectSlide({
             href={project.liveUrl ?? project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            tabIndex={isInteractive ? 0 : -1}
+            tabIndex={isActive ? 0 : -1}
             aria-label={`Abrir ${project.title}`}
             className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8400C] dark:focus-visible:outline-[#FF6B35]"
           >
@@ -189,7 +155,7 @@ function PinnedProjectSlide({
               rel="noopener noreferrer"
               tone="primary"
               surface={surface}
-              tabIndex={isInteractive ? 0 : -1}
+              tabIndex={isActive ? 0 : -1}
             >
               <span>Visitar projeto</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
@@ -202,7 +168,7 @@ function PinnedProjectSlide({
               rel="noopener noreferrer"
               tone={project.liveUrl ? 'secondary' : 'primary'}
               surface={surface}
-              tabIndex={isInteractive ? 0 : -1}
+              tabIndex={isActive ? 0 : -1}
             >
               <Github className="h-4 w-4" strokeWidth={1.75} />
               <span>Código no GitHub</span>
@@ -235,10 +201,9 @@ export function PinnedProjectShowcase() {
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const next = Math.min(TOTAL - 1, Math.max(0, Math.floor(latest * TOTAL)));
-    setActiveIndex(next);
+    setActiveIndex((prev) => (prev === next ? prev : next));
   });
 
-  // Fallback acessível se prefers-reduced-motion estiver ativo
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
@@ -308,7 +273,7 @@ export function PinnedProjectShowcase() {
       className="relative border-t border-[#0D0E10]/14 dark:border-[#F2F3F5]/14"
     >
       {/* Região fixa que permanece ancorada enquanto o usuário rola */}
-      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between mx-auto max-w-[1360px] px-6 sm:px-10 pt-20 sm:pt-24 pb-8 sm:pb-10">
+      <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between mx-auto max-w-[1360px] px-6 sm:px-10 pt-20 sm:pt-24 pb-8 sm:pb-10 bg-[#F4F5F6] dark:bg-[#0D0E10]">
         {/* Topo discreto com rótulo + capítulos clicáveis */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#0D0E10]/12 dark:border-[#F2F3F5]/12 shrink-0">
           <div className="flex items-center gap-3">
@@ -354,7 +319,7 @@ export function PinnedProjectShowcase() {
           </div>
         </div>
 
-        {/* Palco central onde as lâminas entram e saem sobre a mesma região */}
+        {/* Palco central onde as lâminas entram e saem sem sobreposição */}
         <div className="relative flex-1 min-h-0 my-6 sm:my-8">
           {PROJECTS.map((project, idx) => (
             <PinnedProjectSlide
@@ -362,6 +327,7 @@ export function PinnedProjectShowcase() {
               project={project}
               index={idx}
               progress={scrollYProgress}
+              isActive={idx === activeIndex}
               surface={surface}
             />
           ))}
